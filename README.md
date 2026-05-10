@@ -32,7 +32,7 @@ The purpose of this project is to demonstrate the use of SQL relational database
 python main.py
 
 ## Video Demonstration
-PASTE YOUR VIDEO LINK HERE
+https://www.loom.com/share/15ac73ebc07b4666ab6c43aeb49c0bdd
 
 ## Author
 Israel Godwin Essien
