@@ -1,10 +1,10 @@
 import sqlite3
 
-# Connect to database
+# Connect to the SQLite database
 conn = sqlite3.connect("students.db")
 cursor = conn.cursor()
 
-# Create students table
+# Create the students table if it does not exist
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS students (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS students (
 
 conn.commit()
 
-# Add student function
+# Function to add a new student
 def add_student():
     name = input("Enter student name: ")
     age = int(input("Enter age: "))
@@ -30,7 +30,7 @@ def add_student():
     conn.commit()
     print("Student added successfully!")
 
-# View students function
+# Function to display all students
 def view_students():
     cursor.execute("SELECT * FROM students")
     students = cursor.fetchall()
@@ -39,7 +39,7 @@ def view_students():
     for student in students:
         print(student)
 
-# Update student function
+# Function to update a student's course
 def update_student():
     student_id = int(input("Enter student ID to update: "))
     new_course = input("Enter new course: ")
@@ -52,7 +52,7 @@ def update_student():
     conn.commit()
     print("Student updated successfully!")
 
-# Delete student function
+# Function to delete a student
 def delete_student():
     student_id = int(input("Enter student ID to delete: "))
 
@@ -64,7 +64,7 @@ def delete_student():
     conn.commit()
     print("Student deleted successfully!")
 
-# Search student function
+# Function to search for students by name
 def search_student():
     name = input("Enter student name to search: ")
 
@@ -82,7 +82,21 @@ def search_student():
     else:
         print("No student found.")
 
-# Main menu loop
+# Function to display student statistics
+# Uses COUNT and AVG aggregate SQL functions
+def student_statistics():
+    cursor.execute("SELECT COUNT(*), AVG(age) FROM students")
+    stats = cursor.fetchone()
+
+    print("\n===== Student Statistics =====")
+    print("Total Students:", stats[0])
+
+    if stats[1] is not None:
+        print("Average Age:", round(stats[1], 2))
+    else:
+        print("Average Age: No data available")
+
+# Main program loop
 while True:
     print("\n===== Student Management System =====")
     print("1. Add Student")
@@ -90,7 +104,8 @@ while True:
     print("3. Update Student")
     print("4. Delete Student")
     print("5. Search Student")
-    print("6. Exit")
+    print("6. Student Statistics")
+    print("7. Exit")
 
     choice = input("Choose an option: ")
 
@@ -110,11 +125,14 @@ while True:
         search_student()
 
     elif choice == "6":
+        student_statistics()
+
+    elif choice == "7":
         print("Goodbye!")
         break
 
     else:
         print("Invalid option. Please try again.")
 
-# Close database connection
+# Close the database connection
 conn.close()
